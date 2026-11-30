@@ -19,3 +19,6 @@ eval/results/*.json
 .vscode/
 .idea/
 .DS_Store
+
+# 本地操作手册（含面试话术，不公开）
+操作手册.md
