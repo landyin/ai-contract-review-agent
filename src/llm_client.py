@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 from .config import LLMConfig
+from .prompts import BREACH_SUMMARY_LIMIT
 
 
 # ---------------------------------------------------------------------------
@@ -119,7 +120,7 @@ def _extract_field(text: str) -> dict[str, str | None]:
     # 这也是评测暴露的 badcase 之一：最初用简单关键词匹配，结果抓到了标题。
     sentences = re.split(r"(?<=[。])|\n", text)
     for field, keyword, limit in (
-        ("breach_clause", "违约", 60),
+        ("breach_clause", "违约", BREACH_SUMMARY_LIMIT),
         ("governing_law", "争议", 80),
     ):
         value = None
