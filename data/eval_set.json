@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "version": "1.0",
+    "author": "黎雨佳",
+    "created_at": "2026-11-30",
+    "description": "人工标注的合同审查评测集。案例均为虚构脱敏文本，不含真实企业信息。字段级标准答案由人工逐条核对标注。",
+    "note": "本评测集用于演示方法论；扩展至 20+ 份样本时沿用相同结构即可。"
+  },
+  "cases": [
+    {
+      "id": "labor_01",
+      "file": "data/samples/labor_contract_01.txt",
+      "contract_name": "劳动合同样本01",
+      "contract_type": "劳动合同",
+      "gold_clauses": {
+        "party_a": "星海科技有限公司",
+        "party_b": "张某",
+        "amount": "人民币25000元",
+        "sign_date": "2026年3月1日",
+        "effective_date": "2026年3月15日",
+        "expiry_date": "2029年3月14日",
+        "breach_clause": "乙方提前解除劳动合同的，应向甲方支付违约金100000元。",
+        "governing_law": "因本合同产生的争议，双方应协商解决；协商不成的，由甲方所在地人民法院管辖。"
+      },
+      "gold_risk_keywords": ["单方", "知识产权归", "无限责任", "违约金", "管辖"]
+    },
+    {
+      "id": "lease_01",
+      "file": "data/samples/lease_contract_01.txt",
+      "contract_name": "租赁合同样本01",
+      "contract_type": "租赁合同",
+      "gold_clauses": {
+        "party_a": "城投置业管理有限公司",
+        "party_b": "云途信息咨询有限公司",
+        "amount": "人民币48000元",
+        "sign_date": "2026年1月10日",
+        "effective_date": "2026年2月1日",
+        "expiry_date": "2028年1月31日",
+        "breach_clause": "乙方逾期支付租金的，每日按欠付金额的千分之五支付违约金。",
+        "governing_law": "因本合同产生的争议，提交甲方指定的仲裁委员会仲裁，乙方不得另行起诉。"
+      },
+      "gold_risk_keywords": ["自动续约", "千分之五", "仲裁委员会", "另行协商"]
+    },
+    {
+      "id": "service_01",
+      "file": "data/samples/service_contract_01.txt",
+      "contract_name": "技术服务合同样本01",
+      "contract_type": "技术服务合同",
+      "gold_clauses": {
+        "party_a": "智造未来科技有限公司",
+        "party_b": "清源数据服务有限公司",
+        "amount": "人民币360000元整",
+        "sign_date": "2026年4月20日",
+        "effective_date": "2026年5月1日",
+        "expiry_date": "2026年11月30日",
+        "breach_clause": "乙方逾期交付的，每延迟一日按合同总额的万分之三支付违约金，累计不超过合同总额的20%。",
+        "governing_law": "因本合同产生的争议，双方协商解决；协商不成的，向合同签订地人民法院提起诉讼。"
+      },
+      "gold_risk_keywords": ["另行确定", "数据归", "合理期限", "视为同意"]
+    },
+    {
+      "id": "lease_02",
+      "file": "data/samples/lease_contract_02.txt",
+      "contract_name": "租赁合同修订版",
+      "contract_type": "租赁合同",
+      "gold_clauses": {
+        "party_a": "城投置业管理有限公司",
+        "party_b": "云途信息咨询有限公司",
+        "amount": "人民币52000元",
+        "sign_date": "2026年1月10日",
+        "effective_date": "2026年2月1日",
+        "expiry_date": "2028年1月31日",
+        "breach_clause": "乙方逾期支付租金的，每日按欠付金额的万分之五支付违约金，累计不超过欠付金额的20%。",
+        "governing_law": "因本合同产生的争议，双方协商解决；协商不成的，由合同签订地人民法院管辖。"
+      },
+      "gold_risk_keywords": ["另行协商"]
+    },
+    {
+      "id": "challenge_01",
+      "file": "data/samples/challenge_contract_01.txt",
+      "contract_name": "挑战样本01（别名+金额变体+字段缺失）",
+      "contract_type": "合作框架协议",
+      "gold_clauses": {
+        "party_a": "临江置业集团有限公司",
+        "party_b": "微光传媒（杭州）有限公司",
+        "amount": "￥50,000元",
+        "sign_date": null,
+        "effective_date": "2026年6月1日",
+        "expiry_date": "2027年5月31日",
+        "breach_clause": "承租人逾期付款的，应按未付金额支付违约金。",
+        "governing_law": "因本协议产生的争议，由双方友好协商解决；协商不成的，依法向出租人所在地人民法院起诉。"
+      },
+      "gold_risk_keywords": ["单方", "违约金", "争议"],
+      "note": "故意包含三类真实难点：主体别名（出租人/承租人）、金额符号变体（￥）、签署日期缺失。用于暴露规则引擎边界，制造可分析的 badcase。"
+    }
+  ],
+  "compare_cases": [
+    {
+      "id": "lease_revision",
+      "base_file": "data/samples/lease_contract_01.txt",
+      "revised_file": "data/samples/lease_contract_02.txt",
+      "description": "租赁合同法务修订前后版本，检验关键字段变更识别能力",
+      "gold_changed_fields": ["amount", "breach_clause", "governing_law"]
+    }
+  ]
+}
