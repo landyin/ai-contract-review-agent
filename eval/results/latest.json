@@ -1,0 +1,49 @@
+{
+  "mode": "mock",
+  "case_count": 5,
+  "accuracy": {
+    "field_exact_accuracy": 0.925,
+    "field_coverage": 0.95,
+    "risk_keyword_recall": 1.0,
+    "field_total": 40,
+    "field_exact": 37,
+    "field_partial": 1
+  },
+  "efficiency": {
+    "avg_elapsed_seconds": 0.001,
+    "human_baseline_seconds": 480,
+    "speedup_times": null,
+    "note": "mock 模式为本地规则引擎，耗时不代表真实 API 表现，效率提升需在 API 模式下测量"
+  },
+  "comparison": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "badcases": [
+    {
+      "case_id": "challenge_01",
+      "dimension": "字段抽取-未命中",
+      "field": "party_a",
+      "expected": "临江置业集团有限公司",
+      "actual": "None",
+      "analysis": "未抽到或抽取错误，需检查该字段的触发词覆盖（如主体别名、金额不同写法）。"
+    },
+    {
+      "case_id": "challenge_01",
+      "dimension": "字段抽取-未命中",
+      "field": "party_b",
+      "expected": "微光传媒（杭州）有限公司",
+      "actual": "None",
+      "analysis": "未抽到或抽取错误，需检查该字段的触发词覆盖（如主体别名、金额不同写法）。"
+    },
+    {
+      "case_id": "challenge_01",
+      "dimension": "字段抽取-部分匹配",
+      "field": "amount",
+      "expected": "￥50,000元",
+      "actual": "50,000元",
+      "analysis": "抽取到内容但不完整，常见于管辖/违约等长条款被截断，需优化 Prompt 的保留长度约束。"
+    }
+  ]
+}
